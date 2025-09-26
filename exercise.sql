@@ -3,29 +3,29 @@
 
 -- creating tUser table
 CREATE TABLE tUser (
-	user_id INT(11) PRIMARY KEY NOT NULL,
-	name VARCHAR(50) NOT NULL,
-	email_id VARCHAR(50) NOT NULL,
-	password VARCHAR(50) NOT NULL,
-	address VARCHAR(100),
-	phone BIGINT(18)
-);
+        user_id INT(11) PRIMARY KEY NOT NULL,
+        name VARCHAR(50) NOT NULL,
+        email_id VARCHAR(50) NOT NULL,
+        password VARCHAR(50) NOT NULL,
+        address VARCHAR(100),
+        phone BIGINT(18)
+    );
 
 -- creating tFriends table
 CREATE TABLE tFriends (
-	user_id INT,
-    friend_id INT,
-	FOREIGN KEY (user_id) REFERENCES tUser(User_id),
-    FOREIGN KEY (friend_id) REFERENCES tUser(User_id)
-);
+        user_id INT,
+        friend_id INT,
+        FOREIGN KEY (user_id) REFERENCES tUser(User_id),
+        FOREIGN KEY (friend_id) REFERENCES tUser(User_id)
+    );
 
 -- creating tWall table
 CREATE TABLE tWall (
-	user_id INT,
-    posting_date DATETIME DEFAULT CURRENT_TIMESTAMP,
-    post VARCHAR(20),
-	FOREIGN KEY (user_id) REFERENCES tUser(User_id)
-);
+        user_id INT,
+        posting_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+        post VARCHAR(20),
+        FOREIGN KEY (user_id) REFERENCES tUser(User_id)
+    );
 
 -- tUser table
 +---------+------------+----------------------+----------------+-------------+------------+
@@ -71,12 +71,10 @@ CREATE TABLE tWall (
 
 
 -- 2. Write a query to fetch all information for a person given his name.  
-SELECT * FROM tUser AS tu 
-	INNER JOIN tFriends AS tf 
-    ON tu.user_id = tf.user_id 
-    INNER JOIN tWall AS tw 
-    ON tf.user_id = tw.user_id 
-    WHERE tu.name = "umashankar";
+    SELECT * FROM tUser AS tu 
+        INNER JOIN tFriends AS tf ON tu.user_id = tf.user_id 
+        INNER JOIN tWall AS tw ON tf.user_id = tw.user_id 
+        WHERE tu.name = "umashankar";
 
 -- O/P
 +---------+------------+----------------------+----------------+---------+------------+---------+-----------+---------+---------------------+-------------+
@@ -107,12 +105,9 @@ SELECT tw.post FROM tUser AS tu
 
 -- 4. Write a query to fetch all posts of a particular friend of a person, given his name and the friends name.
 SELECT tw.post FROM tUser AS tu
-	INNER JOIN tFriends AS tf
-	ON tu.user_id = tf.user_id
-	INNER JOIN tUser AS tu2 
-    ON tf.friend_id = tu2.user_id
-	INNER JOIN tWall AS tw 
-	ON tu2.user_id = tw.user_id
+	INNER JOIN tFriends AS tf ON tu.user_id = tf.user_id
+	INNER JOIN tUser AS tu2 ON tf.friend_id = tu2.user_id
+	INNER JOIN tWall AS tw ON tu2.user_id = tw.user_id
 	WHERE tu.name = "umashankar" AND tu2.name = "chinna";
 
 --  O/P
@@ -126,14 +121,10 @@ SELECT tw.post FROM tUser AS tu
 
 -- 5. Write a query to fetch all firends of a particular firend of a person, given the persons name and friend's name.
 SELECT tu3.name FROM tUser AS tu
-	INNER JOIN tFriends AS tf
-	ON tu.user_id = tf.user_id
-	INNER JOIN tUser AS tu2
-	ON tf.friend_id = tu2.user_id
-	INNER JOIN tFriends AS tf2
-	ON tu2.user_id = tf2.user_id
-	INNER JOIN tUser AS tu3
-	ON tf2.friend_id = tu3.user_id
+	INNER JOIN tFriends AS tf ON tu.user_id = tf.user_id
+	INNER JOIN tUser AS tu2 ON tf.friend_id = tu2.user_id
+	INNER JOIN tFriends AS tf2 ON tu2.user_id = tf2.user_id
+	INNER JOIN tUser AS tu3 ON tf2.friend_id = tu3.user_id
 	WHERE tu.name = "umashankar" AND tu2.name = "chinna";
 
 -- O/P
@@ -146,10 +137,8 @@ SELECT tu3.name FROM tUser AS tu
 
 -- 6. Write a query to remove a particular friend from a persons list, given the persons name
 DELETE tf FROM tUser AS tu
-	INNER JOIN tFriends AS tf 
-    ON tu.user_id = tf.user_id
-	INNER JOIN tUser AS tu2 
-    ON tf.friend_id = tu2.user_id
+	INNER JOIN tFriends AS tf ON tu.user_id = tf.user_id
+	INNER JOIN tUser AS tu2 ON tf.friend_id = tu2.user_id
 	WHERE tu.name = "umashankar" AND tu2.name = "ravi";
 
 --  O/P
@@ -168,9 +157,10 @@ DELETE tf FROM tUser AS tu
 
 
 -- 7. Write a query to post something on his wall
-INSERT INTO tWall (user_id, posting_date, post)
-	SELECT user_id, NOW(), 'Hello, i am adding 7th query' FROM tUser
-    WHERE name = 'venkatesh';
+    INSERT INTO tWall
+        (user_id, posting_date, post)
+        SELECT user_id, NOW(), 'Hello, i am adding 7th query' FROM tUser
+        WHERE name = 'venkatesh';
 
 -- O/P
 +---------+---------------------+------------------------------+
